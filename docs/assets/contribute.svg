@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="40" viewBox="0 0 141 40" role="img" aria-labelledby="title">
+  <title id="title">Contribute</title>
+  <rect x=".5" y=".5" width="140" height="39" rx="8" fill="#172230" stroke="#334559"/>
+  <path d="M6 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 16a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 16a2 2 0 1 1-4 0 2 2 0 1 1 4 0M4 6v8M10 5h3q3 0 3 3v6M12.5 2.5 10 5l2.5 2.5" transform="translate(14 10)" fill="none" stroke="#62ebca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="87" y="25" font-family="Arial, 'Liberation Sans', sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#eef4fc">Contribute</text>
+</svg>

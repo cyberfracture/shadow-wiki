@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="246" viewBox="0 0 1280 246" role="img" aria-labelledby="title">
+  <title id="title">Shadow Wiki</title>
+  <defs>
+    <clipPath id="frame"><rect width="1280" height="246" rx="22"/></clipPath>
+    <linearGradient id="night" x2="1" y2=".24">
+      <stop stop-color="#111b27"/><stop offset=".43" stop-color="#0c141f"/><stop offset="1" stop-color="#0e1f2b"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#00cca7" stop-opacity=".23"/><stop offset="1" stop-color="#00cca7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" gradientUnits="userSpaceOnUse" x1="540" x2="1290">
+      <stop stop-color="#64edd4" stop-opacity="0"/><stop offset=".24" stop-color="#4ae9c6" stop-opacity=".4"/>
+      <stop offset=".54" stop-color="#66ffe2"/><stop offset=".8" stop-color="#50d3f3"/><stop offset="1" stop-color="#999aff"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 44V0H44" stroke="#89acc8" opacity=".11" fill="none"/></pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="grid-fade"><rect x="380" width="900" height="246" fill="url(#fade)"/></mask>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="246" fill="url(#night)"/>
+    <ellipse cx="950" cy="153" rx="336" ry="186" fill="url(#haze)"/>
+    <ellipse cx="100" cy="136" rx="192" ry="175" fill="url(#haze)" opacity=".37"/>
+    <rect width="1280" height="246" fill="url(#grid)" mask="url(#grid-fade)"/>
+    <g fill="#b6fff2" opacity=".62">
+      <circle cx="550" cy="40" r="1.3"/>
+      <circle cx="720" cy="80" r="1.5"/>
+      <circle cx="832" cy="30" r="1.4"/>
+      <circle cx="885" cy="120" r="1"/>
+      <circle cx="1166" cy="39" r="1.4"/>
+      <circle cx="789" cy="180" r="1"/>
+      <circle cx="1120" cy="209" r="1.3"/>
+      <circle cx="1219" cy="153" r="1.6"/>
+      <circle cx="880" cy="46" r="1"/>
+      <circle cx="1026" cy="36" r="1.3"/>
+      <circle cx="980" cy="20" r="1"/>
+      <circle cx="1082" cy="75" r="1.3"/>
+      <circle cx="753" cy="28" r="1"/>
+      <circle cx="1222" cy="44" r="1.4"/>
+      <circle cx="1240" cy="202" r="1.1"/>
+      <circle cx="680" cy="194" r="1"/>
+      <circle cx="627" cy="133" r="1.5"/>
+      <circle cx="948" cy="196" r="1.5"/>
+    </g>
+    <path d="M790 77h10m-5-5v10M1111 33h8m-4-4v8M1216 186h9m-4.5-4.5v9M715 199h9m-4.5-4.5v9" fill="none" stroke="#8be8ef" stroke-width="1.6" opacity=".72"/>
+    <g fill="none" stroke="url(#ridge)">
+    <path d="M535 171 C696 158 772 215 897 86 S1048 155 1145 105 S1270 50 1360 109" stroke-width="2" opacity="0.97"/>
+    <path d="M535 174.2 C696 161.5 770.5 216.4 894.7 90.5 S1044.8 159.1 1143 108.1 S1266.8 56.5 1360 112.5" stroke-width="1.45" opacity="0.95"/>
+    <path d="M535 177.3 C696 165 769 217.8 892.4 95.1 S1041.6 163.3 1141 111.3 S1263.6 63 1360 116.1" stroke-width="1.45" opacity="0.92"/>
+    <path d="M535 180.5 C696 168.5 767.5 219.2 890.1 99.6 S1038.4 167.4 1139 114.4 S1260.4 69.5 1360 119.6" stroke-width="1.45" opacity="0.9"/>
+    <path d="M535 183.6 C696 171.9 765.9 220.5 887.8 104.2 S1035.2 171.5 1137 117.5 S1257.2 75.9 1360 123.2" stroke-width="1.45" opacity="0.87"/>
+    <path d="M535 186.8 C696 175.4 764.4 221.9 885.5 108.7 S1032 175.6 1135 120.6 S1254 82.4 1360 126.7" stroke-width="1.45" opacity="0.85"/>
+    <path d="M535 190 C696 178.9 762.9 223.3 883.3 113.3 S1028.8 179.8 1133 123.8 S1250.8 88.9 1360 130.3" stroke-width="2" opacity="0.82"/>
+    <path d="M535 193.1 C696 182.4 761.4 224.7 881 117.8 S1025.6 183.9 1131 126.9 S1247.6 95.4 1360 133.8" stroke-width="1.45" opacity="0.8"/>
+    <path d="M535 196.3 C696 185.9 759.9 226.1 878.7 122.4 S1022.5 188 1129 130 S1244.5 101.9 1360 137.4" stroke-width="1.45" opacity="0.77"/>
+    <path d="M535 199.5 C696 189.4 758.4 227.5 876.4 126.9 S1019.3 192.2 1127 133.2 S1241.3 108.4 1360 140.9" stroke-width="1.45" opacity="0.75"/>
+    <path d="M535 202.6 C696 192.8 756.8 228.9 874.1 131.5 S1016.1 196.3 1125 136.3 S1238.1 114.8 1360 144.5" stroke-width="1.45" opacity="0.72"/>
+    <path d="M535 205.8 C696 196.3 755.3 230.3 871.8 136 S1012.9 200.4 1123 139.4 S1234.9 121.3 1360 148" stroke-width="1.45" opacity="0.7"/>
+    <path d="M535 208.9 C696 199.8 753.8 231.6 869.5 140.6 S1009.7 204.5 1121 142.5 S1231.7 127.8 1360 151.6" stroke-width="2" opacity="0.68"/>
+    <path d="M535 212.1 C696 203.3 752.3 233 867.2 145.1 S1006.5 208.7 1119 145.7 S1228.5 134.3 1360 155.1" stroke-width="1.45" opacity="0.65"/>
+    <path d="M535 215.3 C696 206.8 750.8 234.4 864.9 149.7 S1003.3 212.8 1117 148.8 S1225.3 140.8 1360 158.7" stroke-width="1.45" opacity="0.63"/>
+    <path d="M535 218.4 C696 210.3 749.3 235.8 862.6 154.2 S1000.1 216.9 1115 151.9 S1222.1 147.3 1360 162.2" stroke-width="1.45" opacity="0.6"/>
+    <path d="M535 221.6 C696 213.7 747.7 237.2 860.4 158.8 S996.9 221.1 1113 155.1 S1218.9 153.7 1360 165.8" stroke-width="1.45" opacity="0.58"/>
+    <path d="M535 224.7 C696 217.2 746.2 238.6 858.1 163.3 S993.7 225.2 1111 158.2 S1215.7 160.2 1360 169.3" stroke-width="1.45" opacity="0.55"/>
+    <path d="M535 227.9 C696 220.7 744.7 240 855.8 167.9 S990.5 229.3 1109 161.3 S1212.5 166.7 1360 172.9" stroke-width="2" opacity="0.53"/>
+    <path d="M535 231.1 C696 224.2 743.2 241.4 853.5 172.4 S987.3 233.5 1107 164.5 S1209.3 173.2 1360 176.4" stroke-width="1.45" opacity="0.5"/>
+    <path d="M535 234.2 C696 227.7 741.7 242.7 851.2 177 S984.1 237.6 1105 167.6 S1206.1 179.7 1360 180" stroke-width="1.45" opacity="0.48"/>
+    <path d="M535 237.4 C696 231.2 740.2 244.1 848.9 181.5 S980.9 241.7 1103 170.7 S1202.9 186.2 1360 183.5" stroke-width="1.45" opacity="0.46"/>
+    <path d="M535 240.5 C696 234.6 738.6 245.5 846.6 186.1 S977.7 245.8 1101 173.8 S1199.7 192.6 1360 187.1" stroke-width="1.45" opacity="0.43"/>
+    <path d="M535 243.7 C696 238.1 737.1 246.9 844.3 190.6 S974.5 250 1099 177 S1196.5 199.1 1360 190.6" stroke-width="1.45" opacity="0.41"/>
+    <path d="M535 246.9 C696 241.6 735.6 248.3 842 195.2 S971.4 254.1 1097 180.1 S1193.4 205.6 1360 194.2" stroke-width="2" opacity="0.38"/>
+    <path d="M535 250 C696 245.1 734.1 249.7 839.7 199.7 S968.2 258.2 1095 183.2 S1190.2 212.1 1360 197.7" stroke-width="1.45" opacity="0.36"/>
+    <path d="M535 253.2 C696 248.6 732.6 251.1 837.5 204.3 S965 262.4 1093 186.4 S1187 218.6 1360 201.3" stroke-width="1.45" opacity="0.33"/>
+    <path d="M535 256.4 C696 252.1 731.1 252.5 835.2 208.8 S961.8 266.5 1091 189.5 S1183.8 225.1 1360 204.8" stroke-width="1.45" opacity="0.31"/>
+    <path d="M535 259.5 C696 255.5 729.5 253.8 832.9 213.4 S958.6 270.6 1089 192.6 S1180.6 231.5 1360 208.4" stroke-width="1.45" opacity="0.28"/>
+    <path d="M535 262.7 C696 259 728 255.2 830.6 217.9 S955.4 274.7 1087 195.7 S1177.4 238 1360 211.9" stroke-width="1.45" opacity="0.26"/>
+    <path d="M535 265.8 C696 262.5 726.5 256.6 828.3 222.5 S952.2 278.9 1085 198.9 S1174.2 244.5 1360 215.5" stroke-width="2" opacity="0.23"/>
+    <path d="M535 269 C696 266 725 258 826 227 S949 283 1083 202 S1171 251 1360 219" stroke-width="1.45" opacity="0.21"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+      <path d="M72 101l46-23 46 23" stroke="#75ffda"/>
+      <path d="M72 125l46-23 46 23" stroke="#41dabc"/>
+      <path d="M72 149l46-23 46 23" stroke="#209b93"/>
+    </g>
+    <text x="205" y="152" font-family="Arial, 'Liberation Sans', sans-serif" font-size="90" font-weight="700" letter-spacing="-3.9" fill="#eef6ff">Shadow <tspan fill="#62ebca">Wiki</tspan></text>
+  </g>
+</svg>

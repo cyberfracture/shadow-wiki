@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="155" height="40" viewBox="0 0 155 40" role="img" aria-labelledby="title">
+  <title id="title">Embed in C++</title>
+  <rect x=".5" y=".5" width="154" height="39" rx="8" fill="#172230" stroke="#334559"/>
+  <path d="M5 5l-4 5 4 5M15 5l4 5-4 5M12 2 8 18" transform="translate(14 10)" fill="none" stroke="#b8a8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94" y="25" font-family="Arial, 'Liberation Sans', sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#eef4fc">Embed in C++</text>
+</svg>
