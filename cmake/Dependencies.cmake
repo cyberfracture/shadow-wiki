@@ -1,0 +1,23 @@
+if(NOT TARGET Nuski::app)
+  set(NUSKI_BUILD_TESTS OFF)
+  set(NUSKI_BUILD_GALLERY OFF)
+  set(NUSKI_INSTALL OFF)
+  if(SHADOWWIKI_NUSKI_ROOT)
+    add_subdirectory("${SHADOWWIKI_NUSKI_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/nuski" EXCLUDE_FROM_ALL)
+  else()
+    FetchContent_Declare(nuski GIT_REPOSITORY https://github.com/cyberfracture/nuski.git
+      GIT_TAG e54051e0bcbbcf17c03b0607c8202d7924beb42c)
+    FetchContent_MakeAvailable(nuski)
+  endif()
+endif()
+if(NOT TARGET nlohmann_json::nlohmann_json)
+  find_package(nlohmann_json 3.11 CONFIG QUIET)
+  if(NOT TARGET nlohmann_json::nlohmann_json)
+    set(JSON_BuildTests OFF)
+    set(JSON_Install OFF)
+    FetchContent_Declare(nlohmann_json
+      URL https://codeload.github.com/nlohmann/json/tar.gz/refs/tags/v3.11.3
+      URL_HASH SHA256=0d8ef5af7f9794e3263480193c491549b2ba6cc74bb018906202ada498a79406)
+    FetchContent_MakeAvailable(nlohmann_json)
+  endif()
+endif()

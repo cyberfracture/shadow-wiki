@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "title": "Shadow Wiki",
+  "headline": "Where do you want to start?",
+  "description": "Explore the reader, organize a library or embed it in your app.",
+  "include": ["README.md", "docs", "CONTRIBUTING.md", "THIRD_PARTY.md"],
+  "start": "README.md",
+  "cards": [
+    {"title":"Read a library","description":"Browse a folder and follow links","page":"docs/reading.md"},
+    {"title":"Design a handbook","description":"Pick a home page and sections","page":"docs/configuration.md"},
+    {"title":"Embed the reader","description":"Connect a custom source","page":"docs/embedding.md"}
+  ],
+  "categories": [
+    {"title":"Using Shadow Wiki","paths":["docs/reading.md","docs/configuration.md"]},
+    {"title":"For developers","paths":["docs/embedding.md","CONTRIBUTING.md","THIRD_PARTY.md"]}
+  ]
+}

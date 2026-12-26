@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "Field notes",
+  "headline": "A walk on the coast",
+  "description": "Plan an outing and keep a record of what you find.",
+  "start": "README.md",
+  "cards": [
+    {"title":"Pack a bag","description":"A quick checklist","page":"README.md#before-you-go"},
+    {"title":"Identify a shorebird","description":"Compare field marks","page":"docs/Shorebirds.md"},
+    {"title":"Record a sighting","description":"Try a sample entry","page":"docs/Log.md"}
+  ]
+}

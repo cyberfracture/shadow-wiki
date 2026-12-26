@@ -1,0 +1,11 @@
+Shadow Wiki commercial licensing
+
+Copyright (c) 2026 Cyber System Technologies LLC
+
+This reference is not a license grant. Commercial use under alternative
+terms requires a separate written license from Cyber System Technologies
+LLC covering Shadow Wiki. Contact licensing@cyberfracture.com. Agreements
+for other products do not by themselves grant a commercial license to
+Shadow Wiki. Each dependency remains subject to its own terms.
+
+The public license is GPL-3.0-only, reproduced in LICENSE.
