@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Audit packaged ELF compatibility and capture Shadow Wiki's visible X11 startup.
+
+Run under an isolated xvfb-run display:
+  xvfb-run -a python3 scripts/check-linux-appimage.py IMAGE --evidence DIRECTORY
+Needs binutils, libc-bin, xdotool, ImageMagick, Xvfb, and the runtime libraries.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from xml.etree import ElementTree
+
+
+LIMITS = {'GLIBC': (2, 35), 'GLIBCXX': (3, 4, 30), 'CXXABI': (1, 3, 13)}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def output(*args, **kwargs):
+    return subprocess.check_output(args, text=True, timeout=30, stderr=subprocess.STDOUT, **kwargs)
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def inspect_elf(root, report):
+    inspected = []
+    locale = {**os.environ, 'LC_ALL': 'C'}
+    environment = {**locale, 'LD_LIBRARY_PATH': str(root / 'usr/lib')}
+    for file in sorted(root.rglob('*')):
+        if not file.is_file():
+            continue
+        with file.open('rb') as stream:
+            if stream.read(4) != b'\x7fELF':
+                continue
+        require(file.resolve().is_relative_to(root.resolve()), f'ELF symlink escapes AppDir: {file}')
+        dynamic = output('readelf', '-d', str(file), env=locale)
+        record = {'path': str(file.relative_to(root)), 'dynamic': '(NEEDED)' in dynamic}
+        if '(NEEDED)' in dynamic or 'Dynamic section at offset' in dynamic:
+            symbols = output('objdump', '-T', str(file), env=locale)
+            for line in symbols.splitlines():
+                if '*UND*' not in line:
+                    continue
+                for family, version in re.findall(r'\b(GLIBCXX|GLIBC|CXXABI)_([0-9.]+)', line):
+                    require(tuple(map(int, version.split('.'))) <= LIMITS[family],
+                            f'Ubuntu 22.04 symbol limit exceeded in {file}: {line}')
+        for line in dynamic.splitlines():
+            if '(RPATH)' in line or '(RUNPATH)' in line:
+                match = re.search(r'\[(.*)\]', line)
+                require(match is not None, f'Unrecognized runtime path: {file}: {line}')
+                for entry in match.group(1).split(':'):
+                    origin, _, suffix = entry.partition('/')
+                    require(origin in ('$ORIGIN', '${ORIGIN}'),
+                            f'Non-relocatable or empty runtime path in {file}: {line}')
+                    expanded = file.resolve().parent / suffix.lstrip('/')
+                    require(expanded.resolve().is_relative_to(root.resolve()),
+                            f'Runtime path escapes AppDir in {file}: {entry}')
+        if record['dynamic']:
+            libraries = output('ldd', str(file), env=environment)
+            require('not found' not in libraries, f'Unresolved dependency in {file}:\n{libraries}')
+            record['dependencies'] = libraries
+            for path in re.findall(r'=> (/\S+)', libraries):
+                resolved = Path(path).resolve()
+                require(resolved.is_relative_to(root.resolve()) or
+                        str(resolved).startswith(('/usr/lib/', '/lib/')),
+                        f'Dependency outside package/system library roots: {file}: {resolved}')
+        inspected.append(record)
+        report.write_text(json.dumps(inspected, indent=2) + '\n')
+    audited = {record['path'] for record in inspected}
+    require('usr/bin/shadow-wiki' in audited, 'Missing or unaudited ELF: usr/bin/shadow-wiki')
+    return len(inspected)
+
+
+def visible_window(process, environment):
+    found = subprocess.run(['xdotool', 'search', '--onlyvisible', '--name', '^Shadow Wiki$'],
+                           text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           env=environment, timeout=5)
+    if found.returncode != 0:
+        return None
+    for window in found.stdout.split():
+        try:
+            pid = None
+            owner = subprocess.run(['xdotool', 'getwindowpid', window], text=True,
+                                   capture_output=True, env=environment, timeout=5)
+            if owner.returncode == 0:
+                pid = int(owner.stdout)
+                if pid <= 0 or os.getpgid(pid) != process.pid:
+                    continue
+            geometry = output('xdotool', 'getwindowgeometry', '--shell', window, env=environment)
+            fields = dict(line.split('=', 1) for line in geometry.splitlines() if '=' in line)
+            if int(fields.get('WIDTH', '0')) >= 100 and int(fields.get('HEIGHT', '0')) >= 100:
+                return {'window_id': window, 'pid': pid, 'geometry': fields}
+        except (ValueError, OverflowError, ProcessLookupError, subprocess.CalledProcessError):
+            continue
+    return None
+
+
+def launch(appimage, state, evidence):
+    require(bool(os.environ.get('DISPLAY')), 'DISPLAY is required; run with xvfb-run -a')
+    environment = {**os.environ, 'APPIMAGE_EXTRACT_AND_RUN': '1',
+                   'HOME': str(state), 'XDG_CONFIG_HOME': str(state / 'config'),
+                   'XDG_DATA_HOME': str(state / 'data'), 'XDG_CACHE_HOME': str(state / 'cache')}
+    for key in ('WAYLAND_DISPLAY', 'LD_LIBRARY_PATH', 'LD_PRELOAD'):
+        environment.pop(key, None)
+    with (evidence / 'startup.log').open('w') as log:
+        # Launch from the empty isolated HOME with no arguments to verify bundled handbook fallback.
+        process = subprocess.Popen([str(appimage)], cwd=state, env=environment, stdout=log, stderr=log,
+                                   start_new_session=True)
+        try:
+            deadline = time.monotonic() + 30
+            while time.monotonic() < deadline:
+                require(process.poll() is None, f'AppImage exited with {process.returncode}; see startup.log')
+                window = visible_window(process, environment)
+                if window:
+                    time.sleep(2)
+                    require(process.poll() is None, 'AppImage exited after showing its window')
+                    window = visible_window(process, environment)
+                    require(window is not None, 'Shadow Wiki main window disappeared')
+                    screenshot = str(evidence / 'main-window.png')
+                    subprocess.run(['import', '-window', window['window_id'], screenshot],
+                                   check=True, env=environment, timeout=20)
+                    window['colors'] = int(output('identify', '-format', '%k', screenshot, env=environment))
+                    if window['colors'] <= 1:
+                        continue
+                    subprocess.run(['import', '-window', 'root', str(evidence / 'desktop.png')],
+                                   check=True, env=environment, timeout=20)
+                    (evidence / 'window.json').write_text(json.dumps(window, indent=2) + '\n')
+                    return
+                time.sleep(0.1)
+            raise ValueError('No visible, nonblank Shadow Wiki main window appeared within 30 seconds')
+        finally:
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait(timeout=5)
+
+
+def check_appstream(root, repo):
+    packaged = root / 'usr/share/metainfo/com.cyberfracture.shadowwiki.appdata.xml'
+    source = repo / 'packaging/linux/com.cyberfracture.shadowwiki.metainfo.xml'
+    require(packaged.read_bytes() == source.read_bytes(), 'AppImage metadata differs from the validated source')
+    images = ElementTree.parse(source).findall('./screenshots/screenshot/image')
+    require(images, 'AppImage metadata has no screenshots')
+    for image in images:
+        url = (image.text or '').strip()
+        name = url.rsplit('/', 1)[-1]
+        require(url == f'https://raw.githubusercontent.com/cyberfracture/shadow-wiki/main/docs/assets/{name}'
+                and name.endswith('.png'), f'Unexpected screenshot location: {url}')
+        with (repo / 'docs/assets' / name).open('rb') as stream:
+            require(stream.read(8) == b'\x89PNG\r\n\x1a\n', f'Invalid PNG screenshot: {name}')
+
+
+def verify(appimage, evidence):
+    appimage = appimage.resolve()
+    evidence = evidence.resolve()
+    require(appimage.is_file(), f'AppImage does not exist: {appimage}')
+    evidence.mkdir(parents=True, exist_ok=True)
+    report = {'appimage': appimage.name, 'sha256': sha256(appimage), 'passed': False}
+    try:
+        with tempfile.TemporaryDirectory(prefix='shadow-wiki-runtime-') as temporary:
+            stage = Path(temporary)
+            with (evidence / 'extraction.log').open('w') as log:
+                subprocess.run([str(appimage), '--appimage-extract'], cwd=stage,
+                               check=True, stdout=log, stderr=log, timeout=120,
+                               env={k: v for k, v in os.environ.items() if k != 'APPIMAGE_EXTRACT_AND_RUN'})
+            check_appstream(stage / 'squashfs-root', Path(__file__).resolve().parents[1])
+            report['elf_count'] = inspect_elf(stage / 'squashfs-root', evidence / 'elf-audit.json')
+            state = stage / 'isolated-home'
+            state.mkdir()
+            launch(appimage, state, evidence)
+            report['passed'] = True
+    except Exception as error:
+        report['error'] = str(error)
+        raise
+    finally:
+        (evidence / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(f'Verified {report["elf_count"]} packaged ELF files and visible Shadow Wiki startup')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('appimage', type=Path)
+    parser.add_argument('--evidence', type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        verify(args.appimage, args.evidence)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f'Linux AppImage verification failed: {error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

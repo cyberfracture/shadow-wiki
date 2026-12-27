@@ -1,6 +1,9 @@
 /build/
+/dist/
 /.cache/
 /out/
 **/.shadow-wiki/
 compile_commands.json
 .DS_Store
+__pycache__/
+*.pyc

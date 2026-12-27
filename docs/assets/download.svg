@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="177" height="40" viewBox="0 0 177 40" role="img" aria-labelledby="title">
-  <title id="title">Download source</title>
-  <rect x=".5" y=".5" width="176" height="39" rx="8" fill="#62ebca" stroke="#62ebca"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="40" viewBox="0 0 152 40" role="img" aria-labelledby="title">
+  <title id="title">Download release</title>
+  <rect x=".5" y=".5" width="151" height="39" rx="8" fill="#62ebca" stroke="#62ebca"/>
   <path d="M10 2v11m-4-4 4 4 4-4M2 13v3q0 2 2 2h12q2 0 2-2v-3" transform="translate(14 10)" fill="none" stroke="#0a2930" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="105" y="25" font-family="Arial, 'Liberation Sans', sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#092529">Download source</text>
+  <text x="92" y="25" font-family="Arial, 'Liberation Sans', sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#092529">Download</text>
 </svg>

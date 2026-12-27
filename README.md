@@ -5,8 +5,8 @@
 **Turn a folder of Markdown into a searchable desktop wiki.**<br> Read offline, follow backlinks and jump straight to the right line in your editor.
 
 <p>
-  <a href="https://github.com/cyberfracture/shadow-wiki/archive/refs/heads/main.zip"><img src="docs/assets/download.svg" alt="Download source ZIP"></a>
-  <a href="#build"><img src="docs/assets/build.svg" alt="Build on Linux"></a>
+  <a href="https://github.com/cyberfracture/shadow-wiki/releases/latest"><img src="docs/assets/download.svg" alt="Download Shadow Wiki"></a>
+  <a href="#build"><img src="docs/assets/build.svg" alt="Build from source"></a>
   <a href="docs/reading.md"><img src="docs/assets/guide.svg" alt="Reader guide"></a>
   <a href="docs/embedding.md"><img src="docs/assets/embed.svg" alt="Embed in C++"></a>
 </p>
@@ -51,6 +51,20 @@ Choose **Identify a shorebird** and follow the **sighting** link to the log. Pre
     </td>
   </tr>
 </table>
+
+## Download
+
+Prebuilt desktop packages for macOS, Windows and Linux are published on [GitHub Releases](https://github.com/cyberfracture/shadow-wiki/releases/latest) alongside `SHA256SUMS`.
+
+| Platform | Package | Notes |
+| --- | --- | --- |
+| macOS (Apple Silicon & Intel) | `shadow-wiki-<ver>-macos-universal.dmg` | Universal app bundle (macOS 13.3+), drag to Applications |
+| Windows (x64) | `shadow-wiki_<ver>_windows_amd64_setup.exe` | User-scope installer; portable `.zip` also provided |
+| Debian / Ubuntu (amd64) | `shadow-wiki_<ver>_amd64.deb` | Install with `sudo apt install ./shadow-wiki_<ver>_amd64.deb` |
+| Arch Linux (x86_64) | `shadow-wiki-<ver>-1-x86_64.pkg.tar.zst` | Install with `sudo pacman -U ./shadow-wiki-<ver>-1-x86_64.pkg.tar.zst` |
+| Linux (AppImage, x86_64) | `shadow-wiki-<ver>-x86_64.AppImage` | Portable glibc 2.35+ bundle with `.zsync` delta updates |
+
+Launch Shadow Wiki without arguments to open the bundled handbook, or pass any local Markdown directory on the command line. Desktop packages are currently unsigned; verify downloads against `SHA256SUMS` before running.
 
 ## Build
 

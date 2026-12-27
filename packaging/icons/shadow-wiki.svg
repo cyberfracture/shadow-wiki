@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Shadow Wiki</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132030"/>
+      <stop offset="52%" stop-color="#0c141f"/>
+      <stop offset="100%" stop-color="#0e222f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#00cca7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00cca7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#64edd4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#209b93" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#glow)"/>
+  <rect x="28" y="28" width="456" height="456" rx="104" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="M120 206 L256 138 L392 206" stroke="#75ffda"/>
+    <path d="M120 278 L256 210 L392 278" stroke="#41dabc"/>
+    <path d="M120 350 L256 282 L392 350" stroke="#209b93"/>
+  </g>
+</svg>

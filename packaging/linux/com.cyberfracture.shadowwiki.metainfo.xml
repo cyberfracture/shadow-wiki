@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.cyberfracture.shadowwiki</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Shadow Wiki</name>
+  <summary>Turn a folder of Markdown into a searchable offline desktop wiki</summary>
+  <description>
+    <p>
+      Shadow Wiki is a native C++20 Markdown reader built with Nuski. Point it
+      at any local folder of Markdown files to read offline, browse categories,
+      search headings and text, follow backlinks, and jump straight to the right
+      line in your editor.
+    </p>
+    <p>
+      Indexing happens locally on your machine and refreshes automatically as
+      you edit files. Tabs, bookmarks, reading position, zoom, and theme are
+      saved separately for each folder, and the CLI checks links, headings, and
+      landing pages offline.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.cyberfracture.shadowwiki.desktop</launchable>
+  <developer_name>Cyber System Technologies LLC</developer_name>
+  <url type="homepage">https://github.com/cyberfracture/shadow-wiki</url>
+  <url type="bugtracker">https://github.com/cyberfracture/shadow-wiki/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/cyberfracture/shadow-wiki/main/docs/assets/field-notes.png</image>
+      <caption>Shadow Wiki in dark mode showing the Field Notes home page</caption>
+    </screenshot>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/cyberfracture/shadow-wiki/main/docs/assets/shorebirds.png</image>
+      <caption>Article view in light mode with tables and Related Reading sidebar</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.0" date="2026-12-27"/>
+  </releases>
+  <provides>
+    <binary>shadow-wiki</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

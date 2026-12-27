@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Shadow Wiki
+Comment=Turn a folder of Markdown into a searchable offline desktop wiki
+Exec=shadow-wiki %f
+Icon=com.cyberfracture.shadowwiki
+Terminal=false
+Categories=Utility;Documentation;
+Keywords=Markdown;Wiki;Documentation;Notes;Reader;Handbook;
+StartupNotify=true
+StartupWMClass=com.cyberfracture.shadowwiki
