@@ -11,28 +11,37 @@ using namespace nuski::ui;
 using Variant = ButtonVariant;
 using Ink = gfx::Rgba8;
 Ink ink(Color c) { return {c.r, c.g, c.b, c.a}; }
-void fill(Painter &p, Rect area, Color color, float radius = 0) {
-    p.fillRoundedRect(area, gfx::CornerRadii::uniform(radius), ink(color));
+void fill(Painter &p, const UiContext &c, Rect area, Color color, float radius = 0) {
+    c.fill(p, area, color, radius);
 }
-void stroke(Painter &p, Rect area, Color color, float radius = 0) {
-    p.strokeRoundedRect(area, gfx::CornerRadii::uniform(radius), 1, ink(color));
+void surface(Painter &p, const UiContext &c, Rect area, Color bg, float radius, Color border,
+             float width = 1.f) {
+    c.surface(p, area, bg, radius, border, width);
 }
 Color faded(Color c, unsigned char alpha) {
     c.a = alpha;
     return c;
 }
-void line(Painter &p, float x, float y, float toX, float toY, Color color, float width = 1) {
-    p.drawCapsule({x, y}, {toX, toY}, width * .5f, ink(color));
+void line(Painter &p, const UiContext &c, float x, float y, float toX, float toY, Color color,
+          float width = 1) {
+    const float s = c.scale;
+    p.drawCapsule({x * s, y * s}, {toX * s, toY * s}, width * .5f * s, ink(color));
 }
 
-// A small layered mark, drawn at logical resolution on both rendering backends.
-void mark(Painter &p, float x, float y, float scale, Color accent) {
+// A small layered mark, drawn at physical resolution across all DPI scales.
+void mark(Painter &p, const UiContext &c, float x, float y, float scale, Color accent) {
     for (int i = 0; i < 3; ++i) {
-        auto c = faded(accent, static_cast<unsigned char>(255 - i * 54));
+        auto col = faded(accent, static_cast<unsigned char>(255 - i * 54));
         float top = y + i * 6 * scale;
-        line(p, x, top + 6 * scale, x + 12 * scale, top, c, 2.8f * scale);
-        line(p, x + 12 * scale, top, x + 24 * scale, top + 6 * scale, c, 2.8f * scale);
+        line(p, c, x, top + 6 * scale, x + 12 * scale, top, col, 2.8f * scale);
+        line(p, c, x + 12 * scale, top, x + 24 * scale, top + 6 * scale, col, 2.8f * scale);
     }
+}
+
+void arrowRight(Painter &p, const UiContext &c, float cx, float cy, Color color) {
+    line(p, c, cx - 6.f, cy, cx + 6.f, cy, color, 1.8f);
+    line(p, c, cx + 1.5f, cy - 4.5f, cx + 6.f, cy, color, 1.8f);
+    line(p, c, cx + 1.5f, cy + 4.5f, cx + 6.f, cy, color, 1.8f);
 }
 
 class Heading final : public Widget {
@@ -68,9 +77,10 @@ class Welcome final : public Widget {
     void paint(Painter &p, UiContext &ctx) override {
         const auto &t = ctx.theme;
         auto b = bounds;
-        if (b.width > 550)
-            terrain(p, t.accent, b);
         const float font = b.width > 580 ? 34 : (b.width > 360 ? 26 : 20);
+        const float textSpan = std::max(ctx.width(headline, font, 700), ctx.width(caption, 15)) + 44.f;
+        if (b.width - textSpan >= 200.f)
+            terrain(p, ctx, t.accent, b, std::min(340.f, b.width - textSpan));
         ctx.text(p, {b.x + 3, b.y + 12, b.width - 6, 19}, accessibleName + "    /    HANDBOOK", t.accent, 11,
                  false, true, 650);
         ctx.text(p, {b.x + 2, b.y + 37, b.width - 4, 50}, headline, t.text, font, false, true, 700);
@@ -79,22 +89,21 @@ class Welcome final : public Widget {
 
   private:
     std::string headline, caption;
-    static void terrain(Painter &p, Color tint, Rect b) {
-        float width = std::min(370.f, b.width - 465);
-        p.pushClip(b);
-        for (int row = 0; row < 14; ++row) {
-            const float v = row / 13.f;
+    static void terrain(Painter &p, const UiContext &ctx, Color tint, Rect b, float width) {
+        p.pushClip(ctx.physical(b));
+        for (int row = 0; row < 12; ++row) {
+            const float v = row / 11.f;
             auto at = [&](float u) {
                 const float a = u * 9.f - 4.5f + 1.5f * v, c = u * 12.f - 9.2f - .8f * v;
-                return b.y + 79 + v * 44 -
-                       (1 - v * .73f) * (59 * std::exp(-a * a) + 32 * std::exp(-.8f * c * c)) +
-                       std::sin(u * 15 + v * 3) * 5;
+                return b.y + 82 + v * 40 -
+                       (1 - v * .73f) * (54 * std::exp(-a * a) + 28 * std::exp(-.8f * c * c)) +
+                       std::sin(u * 15 + v * 3) * 4.5f;
             };
-            for (int i = 1; i <= 64; ++i) {
-                const float u = i / 64.f, x = b.right() - width * (1 - u);
+            for (int i = 1; i <= 56; ++i) {
+                const float u = i / 56.f, x = b.right() - width * (1 - u);
                 float k = std::min({1.f, u * 4, (1 - u) * 5});
-                line(p, x - width / 64, at(u - 1.f / 64), x, at(u),
-                     faded(tint, static_cast<unsigned char>(k * (130 - 70 * v))), 1.2f);
+                line(p, ctx, x - width / 56, at(u - 1.f / 56), x, at(u),
+                     faded(tint, static_cast<unsigned char>(k * (96 - 52 * v))), 1.15f);
             }
         }
         p.popClip();
@@ -132,7 +141,7 @@ class Row final : public Button {
         bool large = style == Style::Item;
         auto color = selected ? t.accent : t.text;
         if (selected || hovered || states.pressed)
-            fill(p, b, selected ? faded(t.accent, 32) : t.surfaceHover, 7);
+            fill(p, c, b, selected ? faded(t.accent, 32) : t.surfaceHover, 7);
         if (style == Style::Nav)
             nav(p, c, color);
         else if (large)
@@ -149,7 +158,7 @@ class Row final : public Button {
         const auto &b = bounds;
         const auto &t = c.theme;
         if (selected)
-            fill(p, {b.x, b.y + 9, 3, 17}, t.accent, 1.5f);
+            fill(p, c, {b.x, b.y + 9, 3, 17}, t.accent, 1.5f);
         if (auto *picture = mask())
             picture->draw(p, c, {b.x + 12, b.y + (b.height - 17) / 2, 17, 17},
                           selected ? t.accent : t.textSecondary);
@@ -164,8 +173,9 @@ class Row final : public Button {
         c.text(p, {b.x + 10, b.y + 28, b.width - 42, 21}, data.subtitle, t.textSecondary, 12);
         if (!data.preview.empty())
             c.text(p, {b.x + 10, b.y + 50, b.width - 42, 21}, data.preview, t.textSecondary, 13);
-        c.text(p, {b.right() - 28, b.y, 20, b.height}, "›", t.textSecondary, 20, true);
-        fill(p, {b.x + 10, b.bottom() - 1, b.width - 20, 1}, faded(t.text, 22));
+        c.drawChevron(p, {b.right() - 26, b.y + (b.height - 14) * .5f, 14, 14},
+                      hovered ? t.accent : t.textSecondary, UiContext::Chevron::Right);
+        fill(p, c, {b.x + 10, b.bottom() - 1, b.width - 20, 1}, faded(t.text, 22));
     }
     void launch(Painter &p, UiContext &c) {
         const auto &t = c.theme;
@@ -176,11 +186,10 @@ class Row final : public Button {
             tone = dark ? Color{249, 184, 118} : Color{153, 76, 15};
         if (data.url == "03")
             tone = dark ? Color{167, 168, 255} : Color{95, 71, 181};
-        fill(p, b, hovered ? t.surfaceHover : t.surface, 11);
-        stroke(p, b, hovered ? tone : faded(t.text, 35), 11);
-        fill(p, {b.x + 17, b.y + 15, 33, 23}, faded(tone, 25), 5);
+        surface(p, c, b, hovered ? t.surfaceHover : t.surface, 11, hovered ? tone : faded(t.text, 35), 1.f);
+        fill(p, c, {b.x + 17, b.y + 15, 33, 23}, faded(tone, 25), 5);
         c.text(p, {b.x + 17, b.y + 15, 33, 23}, data.url, tone, 12, true, true, 650);
-        c.text(p, {b.right() - 43, b.y + 12, 29, 26}, "→", tone, 19, true);
+        arrowRight(p, c, b.right() - 28, b.y + 26.5f, tone);
         c.text(p, {b.x + 17, b.y + 48, b.width - 34, 27}, data.title, t.text, 18, false, true, 650);
         c.text(p, {b.x + 17, b.y + 76, b.width - 34, 24}, data.subtitle, t.textSecondary, 13);
     }
@@ -224,9 +233,10 @@ void clear(Widget &node) {
     while (!node.children().empty())
         node.take(*node.children().back());
 }
-Box &stack(ScrollArea &w, float padding) {
+Box &stack(ScrollArea &w, float padding, float rightExtra = 0) {
     clear(w);
-    auto &box = w.emplace<Box>(Direction::Column, 2, padding);
+    auto &box = w.emplace<Box>(Direction::Column, 2, 0.f);
+    box.insets = {padding, padding, padding + rightExtra, padding};
     box.flexShrink = 0;
     return box;
 }
@@ -677,11 +687,11 @@ void Reader::State::update() {
     left->semanticId = "nav";
     body->semanticId = "list";
     right->semanticId = "rail";
-    navigation(stack(*left, 12));
+    navigation(stack(*left, 12, 6));
     actions();
     tabStrip();
     if (hasArticle)
-        rail(stack(*right, 13));
+        rail(stack(*right, 14, 4));
     else
         contents(stack(*body, slim ? 12 : 24));
     if (resetScroll) {
@@ -715,33 +725,31 @@ void Reader::State::resizePanels(Rect area) {
 void Reader::State::layout(Rect area) {
     resizePanels(area);
     const float w = area.width;
-    bool rail = hasArticle && contextVisible && !focusMode && !docked;
+    const float pad = slim ? 10.f : 16.f;
+    const bool rail = hasArticle && contextVisible && !focusMode && !docked;
     rightWidth = rail ? std::min(248.f, std::max(0.f, w - sideWidth - 275)) : 0;
     const float x = area.x + sideWidth;
+    const float stripW = std::max(0.f, w - sideWidth - 2 * pad);
     float y = area.y + header;
     left->visible = showSide;
     left->arrange({area.x, y, sideWidth, std::max(0.f, area.bottom() - y)});
     bar->visible = !focusMode && !docked;
-    bar->arrange({x + 9, area.y + 4, std::max(0.f, w - sideWidth - 18), header - 8});
+    bar->arrange({x + pad, area.y + 4, stripW, header - 8});
     if (!bar->visible)
         y = area.y + 3;
-    tabs->visible = bar->visible && session.tabs().size() > 1;
-    if (tabs->visible) {
-        tabs->arrange({x + 14, y, w - sideWidth - 28, 32});
-        y += 36;
-    }
-    tools->visible = hasArticle && !docked;
-    if (tools->visible) {
-        tools->arrange({x + 12, y + 3, std::max(0.f, w - sideWidth - 24), 31});
-        y += 38;
-    }
-    if (input->visible) {
-        input->arrange({x + 14, y, std::max(0.f, w - sideWidth - 28), 35});
-        y += 40;
-    }
+    auto placeBand = [&](Widget *band, bool show, float yOff, float h, float advance) {
+        band->visible = show;
+        if (!show)
+            return;
+        band->arrange({x + pad, y + yOff, stripW, h});
+        y += advance;
+    };
+    placeBand(tabs, bar->visible && session.tabs().size() > 1, 0, 32, 36);
+    placeBand(tools, hasArticle && !docked, 3, 31, 38);
+    placeBand(input, input->visible, 0, 35, 40);
     top = y;
     status->visible = !status->accessibleName.empty();
-    status->arrange({x + 14, area.bottom() - 26, w - sideWidth - 28, 25});
+    status->arrange({x + pad, area.bottom() - 26, stripW, 25});
     const float height = std::max(0.f, area.bottom() - y - (status->visible ? 27 : 0));
     const float space = std::max(0.f, w - sideWidth - rightWidth);
     right->visible = rightWidth > 0;
@@ -761,20 +769,21 @@ void Reader::State::layout(Rect area) {
 void Reader::State::paint(Painter &p, UiContext &c) {
     auto b = root.bounds;
     auto &t = c.theme;
-    fill(p, b, t.window);
+    fill(p, c, b, t.window);
     if (showSide) {
-        fill(p, {b.x, b.y, sideWidth, b.height}, t.surface);
-        fill(p, {b.x + sideWidth - 1, b.y, 1, b.height}, faded(t.text, 22));
-        mark(p, b.x + 24, b.y + header / 2 - 9, 1, t.accent);
-        c.text(p, {b.x + 61, b.y, sideWidth - 66, header}, "Shadow Wiki", t.text, 18, false, true, 700);
+        fill(p, c, {b.x, b.y, sideWidth, b.height}, t.surface);
+        fill(p, c, {b.x + sideWidth - 1, b.y, 1, b.height}, faded(t.text, 22));
+        mark(p, c, b.x + 20, b.y + (header - 18.f) * .5f, 1, t.accent);
+        c.text(p, {b.x + 56, b.y, sideWidth - 62, header}, "Shadow Wiki", t.text, 18, false, true, 700);
     }
     if (right->visible) {
-        fill(p, right->bounds, faded(t.surface, 175));
-        fill(p, {right->bounds.x, top, 1, right->bounds.height}, faded(t.text, 22));
+        const float railH = std::max(0.f, b.bottom() - top);
+        fill(p, c, {right->bounds.x, top, right->bounds.width, railH}, faded(t.surface, 175));
+        fill(p, c, {right->bounds.x, top, 1, railH}, faded(t.text, 22));
     }
     if (bar->visible)
-        fill(p, {b.x + sideWidth, b.y + header - 1, b.width - sideWidth, 1}, faded(t.text, 21));
-    if (hasArticle)
-        fill(p, {b.x + sideWidth, top - 1, b.width - sideWidth, 1}, faded(t.text, 18));
+        fill(p, c, {b.x, b.y + header - 1, b.width, 1}, faded(t.text, 21));
+    if (hasArticle && tools->visible)
+        fill(p, c, {b.x + sideWidth, top - 1, b.width - sideWidth, 1}, faded(t.text, 18));
 }
 } // namespace shadowwiki
