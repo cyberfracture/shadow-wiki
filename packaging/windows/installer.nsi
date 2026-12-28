@@ -41,7 +41,7 @@ Section "Shadow Wiki" SEC_MAIN
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "DisplayName" "Shadow Wiki"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "Publisher" "Cyber System Technologies LLC"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "URLInfoAbout" "https://github.com/cyberfracture/shadow-wiki"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "URLInfoAbout" "https://github.com/kuzkicom/shadow-wiki"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "NoModify" 1
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Shadow Wiki" "NoRepair" 1

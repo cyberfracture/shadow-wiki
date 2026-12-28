@@ -31,7 +31,7 @@ def stable_channel(appimage):
     match = re.fullmatch(r'shadow-wiki-[0-9]+\.[0-9]+\.[0-9]+-(x86_64|aarch64)\.AppImage', appimage.name)
     require(match is not None,
             'Expected a stable shadow-wiki-X.Y.Z-{x86_64,aarch64}.AppImage filename')
-    return f'gh-releases-zsync|cyberfracture|shadow-wiki|latest|shadow-wiki-*-{match.group(1)}.AppImage.zsync'
+    return f'gh-releases-zsync|kuzkicom|shadow-wiki|latest|shadow-wiki-*-{match.group(1)}.AppImage.zsync'
 
 
 def verify_sidecar(appimage):

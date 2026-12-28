@@ -64,7 +64,7 @@ appstreamcli validate --no-net "$metadata"
 output="$output_dir/shadow-wiki-${version}-${release_arch}.AppImage"
 channel=latest
 case "$version" in *-*) channel="v$version" ;; esac
-update_information="gh-releases-zsync|cyberfracture|shadow-wiki|$channel|shadow-wiki-*-${release_arch}.AppImage.zsync"
+update_information="gh-releases-zsync|kuzkicom|shadow-wiki|$channel|shadow-wiki-*-${release_arch}.AppImage.zsync"
 
 NO_STRIP=1 LDAI_NO_APPSTREAM=1 LDAI_VERSION="$version" LDAI_OUTPUT="$output" \
     LDAI_UPDATE_INFORMATION="$update_information" "$linuxdeploy" \

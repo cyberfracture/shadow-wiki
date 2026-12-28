@@ -5,16 +5,16 @@
 **Turn a folder of Markdown into a searchable desktop wiki.**<br> Read offline, follow backlinks and jump straight to the right line in your editor.
 
 <p>
-  <a href="https://github.com/cyberfracture/shadow-wiki/releases/latest"><img src="docs/assets/download.svg" alt="Download Shadow Wiki"></a>
+  <a href="https://github.com/kuzkicom/shadow-wiki/releases/latest"><img src="docs/assets/download.svg" alt="Download Shadow Wiki"></a>
   <a href="#build"><img src="docs/assets/build.svg" alt="Build from source"></a>
   <a href="docs/reading.md"><img src="docs/assets/guide.svg" alt="Reader guide"></a>
   <a href="docs/embedding.md"><img src="docs/assets/embed.svg" alt="Embed in C++"></a>
 </p>
 
 <p>
-  <a href="https://github.com/cyberfracture/shadow-wiki/actions/workflows/quality.yml"><img src="https://github.com/cyberfracture/shadow-wiki/actions/workflows/quality.yml/badge.svg?branch=main" alt="Quality workflow status"></a>
+  <a href="https://github.com/kuzkicom/shadow-wiki/actions/workflows/quality.yml"><img src="https://github.com/kuzkicom/shadow-wiki/actions/workflows/quality.yml/badge.svg?branch=main" alt="Quality workflow status"></a>
   <a href="docs/configuration.md"><img src="docs/assets/markdown.svg" alt="Offline Markdown"></a>
-  <a href="https://github.com/cyberfracture/nuski"><img src="docs/assets/nuski-ui.svg" alt="Native UI built with Nuski"></a>
+  <a href="https://github.com/kuzkicom/nuski"><img src="docs/assets/nuski-ui.svg" alt="Native UI built with Nuski"></a>
   <a href="#build"><img src="docs/assets/cpp.svg" alt="C++20"></a>
   <a href="LICENSE"><img src="docs/assets/license.svg" alt="GPL-3.0-only"></a>
 </p>
@@ -54,7 +54,7 @@ Choose **Identify a shorebird** and follow the **sighting** link to the log. Pre
 
 ## Download
 
-Prebuilt desktop packages for macOS, Windows and Linux are published on [GitHub Releases](https://github.com/cyberfracture/shadow-wiki/releases/latest) alongside `SHA256SUMS`.
+Prebuilt desktop packages for macOS, Windows and Linux are published on [GitHub Releases](https://github.com/kuzkicom/shadow-wiki/releases/latest) alongside `SHA256SUMS`.
 
 | Platform | Package | Notes |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Launch Shadow Wiki without arguments to open the bundled handbook, or pass any l
 On Linux, install Git, CMake 3.24 or newer, Ninja, a C compiler, a C++20 compiler and a desktop font such as DejaVu Sans. The first configure downloads any missing dependencies. Once built, the reader and link checker work offline.
 
 ```sh
-git clone https://github.com/cyberfracture/shadow-wiki.git
+git clone https://github.com/kuzkicom/shadow-wiki.git
 cd shadow-wiki
 cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build/release --parallel 4
@@ -96,13 +96,13 @@ The first command installs the reader in `$HOME/.local/bin`. Add that directory 
 
 **For a team handbook**, add an optional [`.shadow-wiki.json`](.shadow-wiki.json) to choose a title, starting pages, categories and archives. Point a category at a directory and new pages join it automatically. See [Organizing a handbook](docs/configuration.md) for a complete example.
 
-**For a desktop app**, use the same reader as a [Nuski](https://github.com/cyberfracture/nuski) widget. Link `ShadowWiki::Markdown` to read local files or `ShadowWiki::Reader` to supply your own catalogue. The [embedding guide](docs/embedding.md) includes a working C++ window and CMake setup.
+**For a desktop app**, use the same reader as a [Nuski](https://github.com/kuzkicom/nuski) widget. Link `ShadowWiki::Markdown` to read local files or `ShadowWiki::Reader` to supply your own catalogue. The [embedding guide](docs/embedding.md) includes a working C++ window and CMake setup.
 
 <p align="center">
   <a href="docs/assets/nuski.png"><img src="docs/assets/nuski.png" width="100%" alt="The Nuski application guide open in Shadow Wiki, with a bookmarked section, syntax-highlighted C++ code, page outline and related reading"></a>
 </p>
 
-In the [Nuski application guide](https://github.com/cyberfracture/nuski/blob/main/docs/application.md), you can copy a code block or jump between sections using the outline. Set `SHADOW_WIKI_EDITOR` to your editor executable and choose **Source** to open the file at the section you’re reading.
+In the [Nuski application guide](https://github.com/kuzkicom/nuski/blob/main/docs/application.md), you can copy a code block or jump between sections using the outline. Set `SHADOW_WIKI_EDITOR` to your editor executable and choose **Source** to open the file at the section you’re reading.
 
 ## Work from the terminal
 
@@ -122,7 +122,7 @@ Add `shadow-wiki . --check` to a documentation build. A broken local link, missi
 A small Markdown example makes a great bug report. For a code change, start with the [test and review guide](CONTRIBUTING.md) or [measure indexing and search](CONTRIBUTING.md#measure-a-change) before and after your change.
 
 <p align="center">
-  <a href="https://github.com/cyberfracture/shadow-wiki/issues/new"><img src="docs/assets/issue.svg" alt="Report an issue"></a>
+  <a href="https://github.com/kuzkicom/shadow-wiki/issues/new"><img src="docs/assets/issue.svg" alt="Report an issue"></a>
   <a href="CONTRIBUTING.md"><img src="docs/assets/contribute.svg" alt="Contribute to Shadow Wiki"></a>
 </p>
 

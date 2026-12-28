@@ -5,7 +5,7 @@ if(NOT TARGET Nuski::app)
   if(SHADOWWIKI_NUSKI_ROOT)
     add_subdirectory("${SHADOWWIKI_NUSKI_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/nuski" EXCLUDE_FROM_ALL)
   else()
-    FetchContent_Declare(nuski GIT_REPOSITORY https://github.com/cyberfracture/nuski.git
+    FetchContent_Declare(nuski GIT_REPOSITORY https://github.com/kuzkicom/nuski.git
       GIT_TAG e54051e0bcbbcf17c03b0607c8202d7924beb42c)
     FetchContent_MakeAvailable(nuski)
   endif()

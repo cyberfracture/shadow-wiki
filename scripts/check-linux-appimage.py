@@ -165,7 +165,7 @@ def check_appstream(root, repo):
     for image in images:
         url = (image.text or '').strip()
         name = url.rsplit('/', 1)[-1]
-        require(url == f'https://raw.githubusercontent.com/cyberfracture/shadow-wiki/main/docs/assets/{name}'
+        require(url == f'https://raw.githubusercontent.com/kuzkicom/shadow-wiki/main/docs/assets/{name}'
                 and name.endswith('.png'), f'Unexpected screenshot location: {url}')
         with (repo / 'docs/assets' / name).open('rb') as stream:
             require(stream.read(8) == b'\x89PNG\r\n\x1a\n', f'Invalid PNG screenshot: {name}')

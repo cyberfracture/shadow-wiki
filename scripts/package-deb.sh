@@ -104,7 +104,7 @@ Package: shadow-wiki
 Version: $deb_version
 Architecture: $arch
 Maintainer: Cyber System Technologies LLC <licensing@cyberfracture.com>
-Homepage: https://github.com/cyberfracture/shadow-wiki
+Homepage: https://github.com/kuzkicom/shadow-wiki
 Section: utils
 Priority: optional
 Installed-Size: $installed_size

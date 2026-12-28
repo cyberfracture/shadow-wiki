@@ -21,15 +21,15 @@
   </description>
   <launchable type="desktop-id">com.cyberfracture.shadowwiki.desktop</launchable>
   <developer_name>Cyber System Technologies LLC</developer_name>
-  <url type="homepage">https://github.com/cyberfracture/shadow-wiki</url>
-  <url type="bugtracker">https://github.com/cyberfracture/shadow-wiki/issues</url>
+  <url type="homepage">https://github.com/kuzkicom/shadow-wiki</url>
+  <url type="bugtracker">https://github.com/kuzkicom/shadow-wiki/issues</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/cyberfracture/shadow-wiki/main/docs/assets/field-notes.png</image>
+      <image>https://raw.githubusercontent.com/kuzkicom/shadow-wiki/main/docs/assets/field-notes.png</image>
       <caption>Shadow Wiki in dark mode showing the Field Notes home page</caption>
     </screenshot>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/cyberfracture/shadow-wiki/main/docs/assets/shorebirds.png</image>
+      <image>https://raw.githubusercontent.com/kuzkicom/shadow-wiki/main/docs/assets/shorebirds.png</image>
       <caption>Article view in light mode with tables and Related Reading sidebar</caption>
     </screenshot>
   </screenshots>

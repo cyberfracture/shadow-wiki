@@ -109,7 +109,7 @@ pkgbase = shadow-wiki
 xdata = pkgtype=pkg
 pkgver = $pkgver-1
 pkgdesc = Turn a folder of Markdown into a searchable offline desktop wiki
-url = https://github.com/cyberfracture/shadow-wiki
+url = https://github.com/kuzkicom/shadow-wiki
 builddate = $builddate
 packager = Cyber System Technologies LLC <licensing@cyberfracture.com>
 size = $size
